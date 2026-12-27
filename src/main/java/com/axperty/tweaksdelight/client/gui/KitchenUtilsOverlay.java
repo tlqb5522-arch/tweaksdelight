@@ -51,7 +51,7 @@ public class KitchenUtilsOverlay {
 
     public static void register() {
         ClientTickEvents.START_CLIENT_TICK.register(KitchenUtilsOverlay::onClientTick);
-        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, Identifier.fromNamespaceAndPath("tweaksdelight", "kitchen_utils_overlay"), KitchenUtilsOverlay::onRenderGui);
+        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, Identifier.fromNamespaceAndPath("tweaksdelight", "kitchen_utils_overlay"), context -> onRenderGui(context, Minecraft.getInstance().getDeltaTracker()));
     }
 
     private static void onClientTick(Minecraft mc) {
@@ -321,7 +321,7 @@ public class KitchenUtilsOverlay {
 
         if (!isSkillet && totalCookTime > 0) {
             float progress = (float) currentCookTime / (float) totalCookTime;
-            progress = Mth.clamp(progress, 0.0f, 1.0f);
+            progress = Math.clamp(progress, 0.0f, 1.0f);
             int barWidth = boxWidth - 8;
             int filledWidth = (int) (barWidth * progress);
 

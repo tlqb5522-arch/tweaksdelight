@@ -35,7 +35,9 @@ public class SmartIngredientHighlighting {
     public static void register() {
         ScreenEvents.AFTER_INIT.register((client, screen, scaledWidth, scaledHeight) -> {
             if (screen instanceof AbstractContainerScreen<?> handledScreen) {
-                ScreenEvents.afterExtract(screen).register((s, context, mouseX, mouseY, tickCounter) -> {
+                ScreenEvents.afterExtract(screen).register((s, context) -> {
+                    int mouseX = (int) client.mouseHandler.getScaledXPos(client.getWindow());
+                    int mouseY = (int) client.mouseHandler.getScaledYPos(client.getWindow());
                     onScreenRender(handledScreen, context, mouseX, mouseY);
                 });
             }

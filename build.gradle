@@ -8,7 +8,7 @@ group = project.maven_group
 
 repositories {
     maven {
-        url "https://cursemaven.com"
+        url "https://api.modrinth.com/maven/"
     }
 }
 
@@ -16,7 +16,9 @@ dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
-    implementation "curse.maven:farmers-delight-refabricated-993166:8276159"
+    implementation ("maven.modrinth:farmers-delight-refabricated:${project.farmersdelight_version}") {
+        exclude(group: "net.fabricmc")
+    }
 }
 
 def expandProps = [

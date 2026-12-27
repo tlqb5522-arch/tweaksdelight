@@ -39,7 +39,7 @@ public class ItemFrameRecipeOverlay {
 
     public static void register() {
         ClientTickEvents.START_CLIENT_TICK.register(ItemFrameRecipeOverlay::onClientTick);
-        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, Identifier.fromNamespaceAndPath("tweaksdelight", "item_frame_recipe_overlay"), ItemFrameRecipeOverlay::onRenderGui);
+        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, Identifier.fromNamespaceAndPath("tweaksdelight", "item_frame_recipe_overlay"), context -> onRenderGui(context, Minecraft.getInstance().getDeltaTracker()));
     }
 
     private static void onClientTick(Minecraft mc) {
